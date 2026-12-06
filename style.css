@@ -603,6 +603,8 @@ footer p { font-size: .8rem; color: var(--dim); }
 .tl-item h3 { font-weight: 700; font-size: 1.05rem; margin-bottom: .4rem; }
 .tl-item p { font-size: .88rem; color: var(--muted); line-height: 1.65; }
 
+.proj-logo { position: absolute; top: 1.6rem; right: 1.6rem; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border2); }
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 860px) {
   .feature-grid,
