@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Zakaria Ben Ayed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">ZBA.</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="parcours.html">Parcours</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Me contacter</a>
+</nav>
+
+<main>
+  <section class="page-header">
+    <div class="eyebrow anim-1">Contact</div>
+    <h1 class="anim-2">Me <span class="gradient-text">Contacter</span></h1>
+    <p class="anim-3">Un projet, une question ou une opportunité d'alternance ? N'hésitez pas à m'écrire.</p>
+  </section>
+
+  <section class="contact-layout">
+
+    <div class="form-card anim-3">
+      <form id="cform" novalidate>
+        <div class="form-row">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" name="name" placeholder="Votre nom" required>
+        </div>
+        <div class="form-row">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-row">
+          <label for="msg">Message</label>
+          <textarea id="msg" name="message" rows="5" placeholder="Votre message..." required></textarea>
+        </div>
+        <button type="submit" class="btn-send">Envoyer le message ✦</button>
+        <div class="success" id="ok">✓ Message envoyé ! Je vous répondrai très bientôt.</div>
+        <div class="error" id="ko">Envoi impossible pour le moment. Écrivez-moi directement à <a href="mailto:benayed2002@gmail.com">benayed2002@gmail.com</a>.</div>
+      </form>
+    </div>
+
+    <div class="side-stack anim-4">
+      <div class="side-card">
+        <div class="side-title">Mes réseaux</div>
+        <a href="mailto:benayed2002@gmail.com" class="soc-row">
+          <div class="soc-ico soc-gh">@</div>
+          <div>
+            <strong>Email</strong>
+            <small>benayed2002@gmail.com</small>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/votreprofil" target="_blank" class="soc-row">
+          <div class="soc-ico soc-li">in</div>
+          <div>
+            <strong>LinkedIn</strong>
+            <small>Profil professionnel</small>
+          </div>
+        </a>
+        <a href="https://github.com/votreprofil" target="_blank" class="soc-row">
+          <div class="soc-ico soc-gh">GH</div>
+          <div>
+            <strong>GitHub</strong>
+            <small>Mes projets code</small>
+          </div>
+        </a>
+        <a href="https://twitter.com/votreprofil" target="_blank" class="soc-row">
+          <div class="soc-ico soc-tw">X</div>
+          <div>
+            <strong>Twitter / X</strong>
+            <small>Veille technologique</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="side-card avail-card">
+        <div class="avail-pulse"></div>
+        <div>
+          <strong>Disponible</strong>
+          <p>Ouvert aux opportunités d'alternance en cybersécurité et réseaux.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-logo">ZBA.</div>
+    <p>Ben Ayed Zakaria — Candidat BTS SIO SISR</p>
+    <nav class="foot-nav">
+      <a href="index.html">Accueil</a>
+      <a href="projets.html">Projets</a>
+      <a href="competences.html">Compétences</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  var form = document.getElementById('cform');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var ok = document.getElementById('ok'), ko = document.getElementById('ko');
+    ok.style.display = 'none'; ko.style.display = 'none';
+    if (!form.reportValidity()) return;
+    var btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    fetch('https://formsubmit.co/ajax/benayed2002@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: form.name.value,
+        email: form.email.value,
+        message: form.message.value,
+        _subject: 'Portfolio — nouveau message de ' + form.name.value,
+        _replyto: form.email.value
+      })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.success === 'true' || d.success === true) { ok.style.display = 'block'; form.reset(); }
+      else { ko.style.display = 'block'; }
+    })
+    .catch(function() { ko.style.display = 'block'; })
+    .finally(function() { btn.disabled = false; btn.textContent = 'Envoyer le message ✦'; });
+  });
+</script>
+
+</body>
+</html>
