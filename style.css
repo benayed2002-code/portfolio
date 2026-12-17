@@ -650,3 +650,12 @@ footer p { font-size: .8rem; color: var(--dim); }
   --border:  rgba(124,58,237,0.2);
   --border2: rgba(124,58,237,0.45);
 }
+
+/* ─── PAGES DOCUMENTATION ─── */
+.table-scroll { overflow-x: auto; margin-top: .6rem; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 520px; }
+.doc-table th, .doc-table td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+.doc-table th { color: var(--txt); background: var(--bg3); font-weight: 700; }
+pre.code { background: #1d1b2f; color: #e6e1ff; padding: 1rem 1.2rem; border-radius: 14px; font-size: .78rem; line-height: 1.55; overflow-x: auto; margin-top: .6rem; font-family: ui-monospace, Consolas, monospace; }
+.schema { overflow-x: auto; margin-top: .6rem; }
+.schema svg { min-width: 640px; width: 100%; height: auto; }
