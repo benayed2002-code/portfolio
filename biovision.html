@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPE BioVision — Zakaria Ben Ayed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">ZBA.</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html" class="active">Projets</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="parcours.html">Parcours</a></li>
+    <li><a href="veille.html">Veille</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Me contacter</a>
+</nav>
+
+<main>
+  <section class="page-header">
+    <div class="eyebrow anim-1">Projet de formation · BTS SIO SISR · PPE</div>
+    <h1 class="anim-2">PPE BioVision : <span class="gradient-text">Active Directory, DNS et DHCP</span></h1>
+    <p class="anim-3">Conception et mise en place d’une infrastructure réseau pour la société fictive BioVision : annuaire Active Directory, résolution de noms DNS, adressage dynamique DHCP et intégration d’un poste client au domaine.</p>
+  </section>
+  <section class="veille-wrap">
+
+    <div class="veille-box anim-3"><h2>Contexte</h2>
+      <p>Dans le cadre du BTS SIO option SISR, j’ai réalisé en classe la mission 2 du projet PPE (partie « Services, AD / DNS / DHCP »). La société BioVision organise ses services en unités d’organisation au sein d’un domaine Active Directory. Les serveurs sont virtualisés sur un hyperviseur ESXi (Windows Server 2019, Debian 11, client Windows et machine Kali Linux). L’architecture prévoit un contrôleur de domaine Windows Server qui porte l’annuaire, le DNS primaire et le DHCP, ainsi qu’un DNS secondaire sous Debian.</p></div>
+
+    <div class="veille-box anim-3"><h2>Ce que j’ai réalisé</h2>
+      <ul>
+        <li><strong>Installation du serveur Windows Server 2019 :</strong> nom de machine <code>SrvBio</code>, adresse IP statique (172.20.0.10/24), installation des rôles Active Directory et DNS.</li>
+        <li><strong>Active Directory :</strong> promotion du serveur en contrôleur de domaine et création d’une nouvelle forêt pour le domaine BioVision.com.</li>
+        <li><strong>DNS :</strong> vérification de la zone de recherche directe et création de la zone de recherche inversée du réseau 172.20.0.0/24, avec mises à jour dynamiques sécurisées.</li>
+        <li><strong>Consoles d’administration :</strong> prise en main des outils AD (Utilisateurs et ordinateurs, Centre d’administration, Sites et services, Domaines et approbations, Modification ADSI).</li>
+        <li><strong>Annuaire BioVision :</strong> création des unités d’organisation par service (Administration, WIFI, Caméra IP, Ventes, Rech &amp; Dev, Marketing) avec sous-UO Utilisateurs, Groupes et Ordinateurs, puis création des comptes utilisateurs.</li>
+        <li><strong>Jonction d’un poste au domaine :</strong> configuration IP du client avec le contrôleur de domaine comme DNS, ajout au domaine, contrôle du compte ordinateur dans l’AD, déplacement dans l’UO adaptée et ouverture de session avec un compte du domaine.</li>
+        <li><strong>Vérification :</strong> commande <code>set</code> sur le poste client pour contrôler le contrôleur de domaine qui a validé la session (<code>LOGONSERVER</code>) et le domaine (<code>USERDOMAIN</code>).</li>
+        <li><strong>DHCP :</strong> installation et autorisation du rôle, création d’une étendue par VLAN avec exclusions pour les adresses statiques des serveurs, bail de 5 jours, passerelle et DNS distribués automatiquement, puis passage du client en adressage dynamique.</li>
+      </ul></div>
+
+    <div class="veille-box anim-4"><h2>Plan d’adressage des étendues DHCP</h2>
+      <div class="table-scroll"><table class="doc-table">
+        <tr><th>Étendue</th><th>Service</th><th>VLAN</th><th>Réseau</th><th>Plage d’hôtes</th><th>Masque</th></tr>
+        <tr><td>1</td><td>Administration</td><td>10</td><td>172.20.0.0/24</td><td>172.20.0.1 à 172.20.0.254</td><td>255.255.255.0</td></tr>
+        <tr><td>2</td><td>WIFI</td><td>20</td><td>172.20.2.0/25</td><td>172.20.2.1 à 172.20.2.126</td><td>255.255.255.128</td></tr>
+        <tr><td>3</td><td>Caméra IP</td><td>30</td><td>172.20.2.128/25</td><td>172.20.2.129 à 172.20.2.254</td><td>255.255.255.128</td></tr>
+        <tr><td>4</td><td>DMZ</td><td>40</td><td>172.20.3.0/24</td><td>172.20.3.1 à 172.20.3.254</td><td>255.255.255.0</td></tr>
+        <tr><td>5</td><td>Ventes</td><td>50</td><td>172.20.1.0/25</td><td>172.20.1.1 à 172.20.1.126</td><td>255.255.255.128</td></tr>
+        <tr><td>6</td><td>Rech &amp; Dév</td><td>60</td><td>172.20.1.128/26</td><td>172.20.1.129 à 172.20.1.190</td><td>255.255.255.192</td></tr>
+        <tr><td>7</td><td>Marketing</td><td>70</td><td>172.20.1.192/27</td><td>172.20.1.193 à 172.20.1.222</td><td>255.255.255.224</td></tr>
+      </table></div></div>
+
+    <div class="veille-box anim-4"><h2>Compétences mises en œuvre</h2>
+      <ul>
+        <li>Installation et configuration de Windows Server 2019.</li>
+        <li>Déploiement d’un annuaire Active Directory et organisation en UO, groupes et utilisateurs.</li>
+        <li>Configuration de zones DNS directe et inversée.</li>
+        <li>Découpage en sous-réseaux et déploiement d’un service DHCP multi-étendues.</li>
+        <li>Intégration et dépannage d’un poste client dans un domaine.</li>
+      </ul></div>
+
+    <div class="veille-box anim-5"><h2>Environnement et outils</h2>
+      <div class="tag-row" style="margin-top:.6rem">
+        <span class="tag-pill">Windows Server 2019</span>
+        <span class="tag-pill">Active Directory</span>
+        <span class="tag-pill">DNS</span>
+        <span class="tag-pill">DHCP</span>
+        <span class="tag-pill">VLAN</span>
+        <span class="tag-pill">Plan d’adressage IPv4</span>
+        <span class="tag-pill">ESXi</span>
+      </div></div>
+
+    <div class="veille-box anim-5">
+      <a class="btn-outline" href="projets.html" style="text-decoration:none">← Retour aux projets</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-logo">ZBA.</div>
+    <p>Ben Ayed Zakaria — BTS SIO SISR en alternance</p>
+    <nav class="foot-nav">
+      <a href="index.html">Accueil</a>
+      <a href="projets.html">Projets</a>
+      <a href="competences.html">Compétences</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="veille.html">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
