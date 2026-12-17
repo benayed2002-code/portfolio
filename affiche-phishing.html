@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affiche anti-phishing</title>
+  <style>
+    :root { --ink:#1b1830; --muted:#4b4766; --accent:#6d28d9; --warn:#b91c1c; --bg:#ffffff; --card:#f5f3ff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#e5e2ee; color:var(--ink); padding:1.5rem 1rem; }
+    .sheet { max-width: 794px; margin: 0 auto; background: var(--bg); padding: 2.2rem 2.4rem; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+    h1 { font-size: 2rem; line-height: 1.15; color: var(--warn); }
+    .sub { margin-top:.4rem; color:var(--muted); font-size:1.05rem; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1.4rem; }
+    .card { background: var(--card); border-radius: 10px; padding: 1rem 1.1rem; }
+    .card .n { display:inline-flex; width:1.8rem; height:1.8rem; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; align-items:center; justify-content:center; margin-bottom:.4rem; }
+    .card h2 { font-size:1.1rem; margin-bottom:.25rem; }
+    .card p { font-size:.95rem; color:var(--muted); line-height:1.45; }
+    .alert { margin-top:1.1rem; border:2px solid var(--warn); border-radius:10px; padding:1rem 1.2rem; }
+    .alert h2 { color:var(--warn); font-size:1.15rem; margin-bottom:.4rem; }
+    .alert ol { margin-left:1.2rem; font-size:.97rem; line-height:1.5; }
+    .contact { margin-top:1.1rem; background:var(--ink); color:#fff; border-radius:10px; padding:1rem 1.2rem; font-size:1rem; }
+    .contact strong { color:#c4b5fd; }
+    .blank { display:inline-block; min-width:210px; border-bottom:1px solid #fff; height:1.1em; vertical-align:bottom; }
+    .actions { text-align:center; margin-top:1rem; }
+    button { font:inherit; padding:.6rem 1.2rem; border-radius:999px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+    @media (max-width:600px){ .grid{grid-template-columns:1fr;} .sheet{padding:1.4rem 1.2rem;} h1{font-size:1.6rem;} }
+    @media print { body{background:#fff;padding:0;} .sheet{box-shadow:none;border-radius:0;max-width:none;} .actions{display:none;} @page{size:A4;margin:12mm;} }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>Un doute sur un e-mail ?<br>Stop. Réfléchissez. Signalez.</h1>
+    <p class="sub">5 réflexes pour ne pas tomber dans le piège du phishing (hameçonnage).</p>
+
+    <div class="grid">
+      <div class="card"><div class="n">1</div><h2>Regardez l’expéditeur</h2><p>Vérifiez l’adresse réelle, pas seulement le nom affiché. Une lettre qui change ou un domaine étrange doit alerter.</p></div>
+      <div class="card"><div class="n">2</div><h2>Méfiez-vous de l’urgence</h2><p>« Compte suspendu », « répondez sous 24 h », demande inhabituelle : les pirates veulent vous faire agir vite.</p></div>
+      <div class="card"><div class="n">3</div><h2>Ne cliquez pas à la hâte</h2><p>Survolez le lien pour voir son adresse. En cas de doute, passez par le site habituel, jamais par le lien du message.</p></div>
+      <div class="card"><div class="n">4</div><h2>Ne donnez jamais de mot de passe</h2><p>Aucun service sérieux ne vous le demande par e-mail, téléphone ou message. Ne le donnez pas non plus à un « support ».</p></div>
+      <div class="card" style="grid-column:1/-1"><div class="n">5</div><h2>Au moindre doute, demandez</h2><p>N’ouvrez pas la pièce jointe, ne répondez pas : transmettez le message au référent informatique.</p></div>
+    </div>
+
+    <div class="alert">
+      <h2>J’ai déjà cliqué ou saisi mon mot de passe</h2>
+      <ol>
+        <li>Prévenez tout de suite le référent informatique, sans supprimer le message.</li>
+        <li>Changez votre mot de passe depuis un autre appareil sûr.</li>
+        <li>Prévenez la direction si des données de clients ou des paiements sont concernés.</li>
+      </ol>
+    </div>
+
+    <div class="contact">
+      <p><strong>Référent informatique :</strong> Ben Ayed Zakaria</p>
+      <p style="margin-top:.5rem"><strong>Téléphone :</strong> 06 16 62 86 30</p>
+    </div>
+
+    <div class="actions"><button onclick="window.print()">Imprimer l’affiche</button></div>
+  </div>
+</body>
+</html>
