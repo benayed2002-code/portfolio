@@ -1,7 +1,7 @@
-# TP TechShop — Infrastructure Réseau Multi-VLAN & Linux
+# TP TechShop — Infrastructure Réseau Multi-VLAN
 
 **Contexte :** BTS SIO option SISR — Réalisation professionnelle (Épreuve E5)  
-**Environnement :** VirtualBox, machines virtuelles Linux, architecture multi-VLAN
+**Environnement :** Cisco Packet Tracer, architecture multi-VLAN
 
 ## Synthèse du projet
 Mise en place et validation d'une maquette d'infrastructure réseau pour **TechShop** reposant sur une segmentation multi-VLAN, du routage inter-VLAN, un service DHCP et des règles de sécurité pour cloisonner les échanges.
@@ -13,9 +13,9 @@ Mise en place et validation d'une maquette d'infrastructure réseau pour **TechS
 * **Sécurisation :** filtrage et contrôle des accès entre les VLANs selon le principe du moindre privilège.
 
 ## Architecture & Livrables documentés
-* Schéma logique et physique de la topologie sous VirtualBox.
+* Schéma logique et physique de la topologie sous Cisco Packet Tracer.
 * Plan d'adressage IPv4 (sous-réseaux, masques, passerelles, plages DHCP).
 * Preuves de validation : tests `ping`, tables de routage et vérifications d'accès.
 
 ## Compétences mobilisées
-`VirtualBox` • `Linux` • `Multi-VLAN` • `Routage inter-VLAN` • `DHCP` • `Sécurité réseau`
+`Cisco Packet Tracer` • `Multi-VLAN` • `Routage inter-VLAN` • `DHCP` • `Sécurité réseau`

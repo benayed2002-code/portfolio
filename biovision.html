@@ -30,7 +30,7 @@
   <section class="veille-wrap">
 
     <div class="veille-box anim-3"><h2>Contexte</h2>
-      <p>Dans le cadre du BTS SIO option SISR, j’ai réalisé en classe la mission 2 du projet PPE (partie « Services, AD / DNS / DHCP »). La société BioVision organise ses services en unités d’organisation au sein d’un domaine Active Directory. Les serveurs sont virtualisés sur un hyperviseur ESXi (Windows Server 2019, Debian 11, client Windows et machine Kali Linux). L’architecture prévoit un contrôleur de domaine Windows Server qui porte l’annuaire, le DNS primaire et le DHCP, ainsi qu’un DNS secondaire sous Debian.</p></div>
+      <p>Dans le cadre du BTS SIO option SISR, j’ai réalisé en classe la mission 2 du projet PPE (partie « Services, AD / DNS / DHCP »). La société BioVision organise ses services en unités d’organisation au sein d’un domaine Active Directory. Les serveurs sont virtualisés sur un hyperviseur ESXi (Windows Server 2019, Debian 11, client Windows 11 et machine Kali Linux). L’architecture prévoit un contrôleur de domaine Windows Server qui porte l’annuaire, le DNS primaire et le DHCP, ainsi qu’un DNS secondaire sous Debian.</p></div>
 
     <div class="veille-box anim-3"><h2>Ce que j’ai réalisé</h2>
       <ul>
@@ -39,7 +39,7 @@
         <li><strong>DNS :</strong> vérification de la zone de recherche directe et création de la zone de recherche inversée du réseau 172.20.0.0/24, avec mises à jour dynamiques sécurisées.</li>
         <li><strong>Consoles d’administration :</strong> prise en main des outils AD (Utilisateurs et ordinateurs, Centre d’administration, Sites et services, Domaines et approbations, Modification ADSI).</li>
         <li><strong>Annuaire BioVision :</strong> création des unités d’organisation par service (Administration, WIFI, Caméra IP, Ventes, Rech &amp; Dev, Marketing) avec sous-UO Utilisateurs, Groupes et Ordinateurs, puis création des comptes utilisateurs.</li>
-        <li><strong>Jonction d’un poste au domaine :</strong> configuration IP du client avec le contrôleur de domaine comme DNS, ajout au domaine, contrôle du compte ordinateur dans l’AD, déplacement dans l’UO adaptée et ouverture de session avec un compte du domaine.</li>
+        <li><strong>Jonction d’un poste Windows 11 au domaine :</strong> configuration IP du client avec le contrôleur de domaine comme DNS, ajout au domaine, contrôle du compte ordinateur dans l’AD, déplacement dans l’UO adaptée et ouverture de session avec un compte du domaine.</li>
         <li><strong>Vérification :</strong> commande <code>set</code> sur le poste client pour contrôler le contrôleur de domaine qui a validé la session (<code>LOGONSERVER</code>) et le domaine (<code>USERDOMAIN</code>).</li>
         <li><strong>DHCP :</strong> installation et autorisation du rôle, création d’une étendue par VLAN avec exclusions pour les adresses statiques des serveurs, bail de 5 jours, passerelle et DNS distribués automatiquement, puis passage du client en adressage dynamique.</li>
       </ul></div>
@@ -68,6 +68,7 @@
     <div class="veille-box anim-5"><h2>Environnement et outils</h2>
       <div class="tag-row" style="margin-top:.6rem">
         <span class="tag-pill">Windows Server 2019</span>
+        <span class="tag-pill">Windows 11</span>
         <span class="tag-pill">Active Directory</span>
         <span class="tag-pill">DNS</span>
         <span class="tag-pill">DHCP</span>
